@@ -306,6 +306,16 @@ export const useChatSocketListeners = (ctx) => {
             }));
           }
         }
+        try {
+          const senderId = typeof message.sender === 'string' ? message.sender : (message.sender?._id || message.sender?.id);
+          const isOwnMsg = currentUserId && senderId && senderId.toString() === currentUserId.toString();
+          const isActiveConv = !!(msgConvId && activeConvId && msgConvId === activeConvId);
+          if (!isOwnMsg && message.type !== 'system') {
+            window.dispatchEvent(new CustomEvent('pulse:message', {
+              detail: { message, conversationId: msgConvId || message.conversation, isActiveConversation: isActiveConv }
+            }));
+          }
+        } catch { /* ignore */ }
         updateConversationsList(msgConvId || message.conversation, message);
       });
 

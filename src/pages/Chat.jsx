@@ -47,6 +47,9 @@ import { ConversationDetails } from '@/pages/Chat/ConversationDetails';
 import { ChatWindow } from '@/pages/Chat/ChatWindow';
 import SettingsPanel from '@/components/ui/SettingsPanel';
 import { DeleteMessageDialog } from '@/pages/Chat/DeleteMessageDialog';
+import MessageBanners from '@/components/chat/MessageBanners';
+import NotificationPrompt from '@/components/chat/NotificationPrompt';
+import { fetchNotificationPrefs, setConversationMuted } from '@/services/push';
 
 const MUTED_STORAGE_KEY = 'chat-muted-conversations';
 
@@ -171,17 +174,38 @@ const Chat = () => {
     [conversation?._id, mutedIds]
   );
 
+  // Hydrate notification mute prefs from server (merge with local cache)
+  useEffect(() => {
+    let cancelled = false;
+    fetchNotificationPrefs()
+      .then((prefs) => {
+        if (cancelled || !prefs) return;
+        const serverMuted = Array.isArray(prefs.mutedConversationIds) ? prefs.mutedConversationIds.map(String) : [];
+        if (serverMuted.length === 0) return;
+        setMutedIds((prev) => {
+          const merged = [...new Set([...prev.map(String), ...serverMuted])];
+          try { localStorage.setItem(MUTED_STORAGE_KEY, JSON.stringify(merged)); } catch { /* ignore */ }
+          return merged;
+        });
+      })
+      .catch(() => { /* ignore - local cache still works */ });
+    return () => { cancelled = true; };
+  }, []);
+
   const handleToggleMute = useCallback(() => {
     if (!conversation?._id) return;
+    const convId = String(conversation._id);
     setMutedIds((prev) => {
-      const exists = prev.includes(conversation._id);
-      const next = exists ? prev.filter((id) => id !== conversation._id) : [...prev, conversation._id];
+      const exists = prev.map(String).includes(convId);
+      const next = exists ? prev.filter((id) => String(id) !== convId) : [...prev, convId];
       try {
         localStorage.setItem(MUTED_STORAGE_KEY, JSON.stringify(next));
       } catch {
         /* ignore */
       }
       toast(exists ? 'Notifications unmuted' : 'Notifications muted', { variant: 'info', duration: 1800 });
+      // Persist to server (fire-and-forget)
+      setConversationMuted(convId, !exists).catch(() => {});
       return next;
     });
   }, [conversation?._id, toast]);
@@ -752,6 +776,11 @@ const Chat = () => {
 
   return (
     <div className="h-dvh flex bg-background text-foreground overflow-hidden pt-[env(safe-area-inset-top,0px)]">
+      <MessageBanners
+        mutedConversationIds={mutedIds}
+        activeConversationId={conversation?._id || null}
+      />
+      <NotificationPrompt />
       <TierUpCelebration
         isOpen={tierCelebration.isOpen}
         onClose={() => setTierCelebration((prev) => ({ ...prev, isOpen: false }))}

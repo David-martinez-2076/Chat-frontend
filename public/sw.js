@@ -1,8 +1,8 @@
 /* eslint-disable no-restricted-globals */
 // Service Worker for caching static assets
 
-const CACHE_NAME = 'chat-app-v2';
-const STATIC_CACHE_NAME = 'chat-app-static-v2';
+const CACHE_NAME = 'chat-app-v3';
+const STATIC_CACHE_NAME = 'chat-app-static-v3';
 const DECORATION_CACHE_NAME = 'chat-app-decorations-v1';
 const API_CACHE_NAME = 'chat-app-api-v1';
 
@@ -126,37 +126,100 @@ self.addEventListener('fetch', (event) => {
   // Handle SPA navigation routes - serve index.html for all navigation requests
   if (request.mode === 'navigate' || 
       (request.method === 'GET' && request.headers.get('accept')?.includes('text/html'))) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          return response;
-        })
-        .catch(() => {
-          // Fallback to cached index.html for offline SPA navigation
-          return caches.match('/index.html');
-        })
-    );
+    event.respondWith((async () => {
+      try {
+        return await fetch(request);
+      } catch {
+        const cached = await caches.match('/index.html');
+        return cached || new Response('Offline', { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain' } });
+      }
+    })());
     return;
   }
 
   // Default: network first, fallback to cache
-  event.respondWith(
-    fetch(request)
-      .then((response) => {
-        // Cache successful responses
-        if (response.status === 200) {
-          const responseToCache = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(request, responseToCache);
-          });
-        }
-        return response;
-      })
-      .catch(() => {
-        // Fallback to cache if network fails
-        return caches.match(request);
-      })
-  );
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
+      if (response.status === 200) {
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(request, response.clone());
+      }
+      return response;
+    } catch {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      if (request.mode === 'navigate') {
+        const index = await caches.match('/index.html');
+        if (index) return index;
+      }
+      return new Response('Offline', { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain' } });
+    }
+  })());
 });
 
 
+
+// Push notifications
+self.addEventListener('push', (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { title: 'Pulse', body: event.data ? event.data.text() : 'New message' };
+  }
+
+  const payload = data.data || data;
+  const title = data.title || 'Pulse';
+  const options = {
+    body: data.body || 'New message',
+    icon: data.icon || '/icons/icon-192.png',
+    badge: data.badge || '/favicon-32x32.png',
+    tag: data.tag || 'pulse-notification',
+    renotify: !!data.renotify,
+    data: {
+      url: data.url || payload.url || '/chat',
+      conversationId: data.conversationId || payload.conversationId || null,
+      type: data.type || payload.type || 'message'
+    }
+  };
+
+  event.waitUntil((async () => {
+    // Avoid duplicate system notification when app is already focused
+    const windowClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const hasFocused = windowClients.some((c) => c.focused);
+    if (hasFocused) return;
+    await self.registration.showNotification(title, options);
+  })());
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const data = event.notification.data || {};
+  const targetUrl = data.url || '/chat';
+
+  event.waitUntil((async () => {
+    const allClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    // Try to focus an existing app window
+    for (const client of allClients) {
+      const clientUrl = new URL(client.url);
+      const sameOrigin = clientUrl.origin === self.location.origin;
+      if (sameOrigin && 'focus' in client) {
+        await client.focus();
+        // Tell the app to navigate to the conversation
+        if (data.conversationId) {
+          client.postMessage({ type: 'PUSH_NOTIFICATION_CLICK', conversationId: data.conversationId, url: targetUrl });
+        }
+        // If the client is already on the target, we're done; otherwise navigate it
+        if (clientUrl.pathname + clientUrl.search !== targetUrl) {
+          try { await client.navigate(targetUrl); } catch { /* ignore */ }
+        }
+        return;
+      }
+    }
+    // No existing window — open one
+    if (self.clients.openWindow) {
+      await self.clients.openWindow(targetUrl);
+    }
+  })());
+});
