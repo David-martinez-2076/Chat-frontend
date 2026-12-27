@@ -140,8 +140,8 @@ const AdminDashboard = () => {
     : [];
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b border-border/75 bg-card/88 backdrop-blur-md">
+    <div className="min-h-dvh bg-background">
+      <header className="sticky top-0 z-30 border-b border-border/75 bg-card/88 backdrop-blur-md pt-[env(safe-area-inset-top,0px)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div

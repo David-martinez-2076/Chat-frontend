@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const DRAG_THRESHOLD = 60; // Minimum drag distance to trigger reply
-const MOBILE_BREAKPOINT = 1024; // Matches Tailwind `lg:` breakpoint
+const MOBILE_BREAKPOINT = 768; // Matches Tailwind `md:` breakpoint (split layout unlocks at md)
 
 const isMobileViewport = () =>
   typeof window !== 'undefined' && window.innerWidth < MOBILE_BREAKPOINT;

@@ -197,7 +197,7 @@ const ProfileView = ({
                 variant="ghost"
                 size="icon"
                 onClick={onBack}
-                className="lg:hidden h-9 w-9 rounded-xl shrink-0"
+                className="md:hidden h-9 w-9 rounded-xl shrink-0"
                 aria-label="Back"
               >
                 <ArrowLeft className={`h-5 w-5 ${isRTL ? 'rotate-180' : ''}`} />
@@ -442,7 +442,7 @@ const ProfileView = ({
                   <button
                     type="button"
                     onClick={() => setEditingNote(true)}
-                    className="cursor-pointer text-xs font-medium text-primary hover:underline"
+                    className="cursor-pointer inline-flex min-h-9 items-center rounded-lg px-2 -my-2 -me-2 text-xs font-medium text-primary hover:bg-primary-soft/60 transition-colors"
                   >
                     {noteText ? 'Edit' : 'Add note'}
                   </button>
@@ -618,7 +618,7 @@ const ProfileView = ({
                   e.stopPropagation();
                   setShowSongPicker(true);
                 }}
-                className="cursor-pointer text-xs font-medium text-primary hover:underline"
+                className="cursor-pointer inline-flex min-h-9 items-center rounded-lg px-2 -my-2 -me-2 text-xs font-medium text-primary hover:bg-primary-soft/60 transition-colors"
               >
                 {profileSong?.id ? 'Change' : 'Choose'}
               </button>

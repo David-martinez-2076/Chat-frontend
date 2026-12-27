@@ -253,7 +253,7 @@ const UsersList = ({ onSelectUser, archivedUserIds = [] }) => {
         </div>
       </div>
 
-      <ScrollArea className="flex-1 min-h-0 pb-24 lg:pb-2">
+      <ScrollArea className="flex-1 min-h-0 pb-24 md:pb-2">
         <div className="p-2.5 space-y-0.5">
           {error && (
             <div className="mx-1 mb-2 rounded-xl border border-destructive/20 bg-destructive/8 px-3 py-2 text-xs text-destructive text-center">

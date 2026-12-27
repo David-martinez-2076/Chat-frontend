@@ -103,7 +103,7 @@ export const ChatSidebar = ({
   return (
     <>
       {/* Desktop vertical navigation rail */}
-      <aside className="hidden lg:flex relative flex-col items-center justify-between w-[76px] shrink-0 border-e border-border/70 rail-surface py-4 select-none">
+      <aside className="hidden md:flex relative flex-col items-center justify-between w-[76px] shrink-0 border-e border-border/70 rail-surface py-4 select-none">
         <TooltipProvider delayDuration={180}>
           <div className="flex flex-col items-center gap-5 w-full">
             {/* Brand mark */}
@@ -271,7 +271,7 @@ export const ChatSidebar = ({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 76, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-            className="lg:hidden fixed inset-x-0 bottom-0 z-40 px-3 pt-1 pb-[max(env(safe-area-inset-bottom,0px),0.625rem)] pointer-events-none"
+            className="md:hidden fixed inset-x-0 bottom-0 z-40 px-3 pt-1 pb-[max(env(safe-area-inset-bottom,0px),0.625rem)] pointer-events-none"
           >
             <nav
               aria-label="Mobile navigation"

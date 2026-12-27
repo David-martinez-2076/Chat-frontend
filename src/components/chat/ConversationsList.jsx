@@ -534,7 +534,7 @@ const ConversationsList = memo(
                   key={tab.id}
                   type="button"
                   onClick={() => setFilterTab(tab.id)}
-                  className={`relative cursor-pointer flex-1 flex items-center justify-center gap-1.5 rounded-xl px-2 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`relative cursor-pointer flex-1 flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 min-h-9 text-xs font-semibold transition-colors ${
                     active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
@@ -609,7 +609,7 @@ const ConversationsList = memo(
               )
             )}
 
-            <ScrollArea className="flex-1 min-h-0 pb-24 lg:pb-2">{renderList()}</ScrollArea>
+            <ScrollArea className="flex-1 min-h-0 pb-24 md:pb-2">{renderList()}</ScrollArea>
           </motion.div>
         </AnimatePresence>
 

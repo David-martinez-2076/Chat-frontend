@@ -25,7 +25,7 @@ const LanguageSelector = ({ compact = false }) => {
             type="button"
             onClick={() => i18n.changeLanguage(lang.code)}
             className={`relative cursor-pointer rounded-lg font-medium transition-colors ${
-              compact ? 'px-2.5 py-1.5 text-xs' : 'flex-1 px-4 py-2 text-sm'
+              compact ? 'px-2.5 py-2 min-h-9 min-w-9 text-xs' : 'flex-1 px-4 py-2 text-sm'
             } ${isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
           >
             {isActive && (

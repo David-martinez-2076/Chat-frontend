@@ -12,7 +12,7 @@ export default function NotFound() {
   const src = resolvedTheme === 'dark' ? '/404-dark.svg' : '/404.svg';
 
   return (
-    <div className="min-h-screen ambient-mesh flex items-center justify-center px-6 py-10">
+    <div className="min-h-dvh ambient-mesh flex items-center justify-center px-6 pt-[calc(2.5rem+env(safe-area-inset-top,0px))] pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))]">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}

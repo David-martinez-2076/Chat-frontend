@@ -369,7 +369,7 @@ const SettingsPanel = ({ open, onClose, currentTheme, onThemeChange, user, onLog
                   setTab(item.id);
                   setAccountView('main');
                 }}
-                className={`relative cursor-pointer flex-1 flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-semibold transition-colors ${
+                className={`relative cursor-pointer flex-1 flex items-center justify-center gap-2 rounded-lg py-2.5 min-h-9 text-xs font-semibold transition-colors ${
                   active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >

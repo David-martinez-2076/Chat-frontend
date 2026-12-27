@@ -241,7 +241,7 @@ const FriendsList = ({ onSelectUser, onStartChat, onTierUp, onFriendRemoved, onF
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveView(tab.id)}
-                className={`relative cursor-pointer flex-1 flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-xs font-semibold transition-colors ${
+                className={`relative cursor-pointer flex-1 flex items-center justify-center gap-1 rounded-xl px-1.5 py-2.5 min-h-9 text-xs font-semibold transition-colors ${
                   active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -295,7 +295,7 @@ const FriendsList = ({ onSelectUser, onStartChat, onTierUp, onFriendRemoved, onF
         )}
       </div>
 
-      <ScrollArea className="flex-1 min-h-0 pb-24 lg:pb-2">
+      <ScrollArea className="flex-1 min-h-0 pb-24 md:pb-2">
         <div className="p-2.5">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

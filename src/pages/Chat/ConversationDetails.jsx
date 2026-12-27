@@ -174,7 +174,7 @@ export const ConversationDetails = ({
             } h-full w-full sm:w-[380px] bg-card border-border/80 shadow-card flex flex-col`}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-border/70 shrink-0">
+            <div className="flex items-center justify-between px-5 pt-[calc(1rem+env(safe-area-inset-top,0px))] pb-4 border-b border-border/70 shrink-0">
               <h3 className="text-base font-bold tracking-tight text-foreground">
                 {t('chat.details')}
               </h3>
@@ -189,7 +189,7 @@ export const ConversationDetails = ({
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto px-5 py-5 space-y-6">
+            <div className="flex-1 overflow-y-auto px-5 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] space-y-6">
               {/* Identity Hero */}
               <div className="flex flex-col items-center text-center gap-3">
                 {isGroup ? (

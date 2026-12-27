@@ -219,6 +219,7 @@
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
     transition: background-color 220ms ease, color 220ms ease;
+    overflow-x: clip;
   }
 
   [dir="rtl"] body,

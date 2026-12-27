@@ -67,7 +67,7 @@ const SlideOver = ({
             } bg-card border-border/80 shadow-card flex flex-col ${className}`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-border/70 shrink-0">
+            <div className="flex items-start justify-between gap-3 px-5 pt-[calc(1rem+env(safe-area-inset-top,0px))] pb-4 border-b border-border/70 shrink-0">
               <div className="min-w-0">
                 {title && <h3 className="text-base font-bold tracking-tight text-foreground truncate">{title}</h3>}
                 {description && (
@@ -86,7 +86,7 @@ const SlideOver = ({
               )}
             </div>
 
-            <div className="flex-1 overflow-y-auto">{children}</div>
+            <div className="flex-1 overflow-y-auto pb-[env(safe-area-inset-bottom,0px)]">{children}</div>
           </motion.div>
         </div>
       )}

@@ -47,7 +47,7 @@ export function ToastProvider({ children }) {
     <ToastContext.Provider value={value}>
       {children}
       <div
-        className="pointer-events-none fixed bottom-20 lg:bottom-5 left-1/2 -translate-x-1/2 z-[140] flex flex-col items-center gap-2 px-4 w-full max-w-sm"
+        className="pointer-events-none fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-[140] flex flex-col items-center gap-2 px-4 w-full max-w-sm"
         aria-live="polite"
       >
         <AnimatePresence>

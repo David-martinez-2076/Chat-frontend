@@ -11,7 +11,7 @@ const Loader = ({
   return (
     <div
       className={`flex flex-col items-center justify-center bg-background text-foreground ${
-        fullScreen ? 'fixed inset-0 z-50 min-h-screen w-full ambient-mesh' : 'relative py-12 px-6'
+        fullScreen ? 'fixed inset-0 z-50 min-h-dvh w-full ambient-mesh' : 'relative py-12 px-6'
       } ${className}`}
     >
       <div className="flex flex-col items-center gap-5">

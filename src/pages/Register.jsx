@@ -128,7 +128,7 @@ const Register = () => {
   const strengthColors = ['', 'bg-rose-500', 'bg-amber-500', 'bg-sky-500', 'bg-emerald-500'];
 
   return (
-    <div className="min-h-screen ambient-mesh flex flex-col">
+    <div className="min-h-dvh ambient-mesh flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
       <header className="w-full max-w-6xl mx-auto flex items-center justify-between px-5 sm:px-8 pt-5 pb-2">
         <div className="flex items-center gap-2.5">
           <div
@@ -313,7 +313,7 @@ const Register = () => {
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="cursor-pointer absolute end-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+                    className="cursor-pointer absolute end-1 top-1/2 -translate-y-1/2 rounded-lg p-2.5 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -377,7 +377,7 @@ const Register = () => {
                     type="button"
                     onClick={() => setShowConfirmPassword((v) => !v)}
                     aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
-                    className="cursor-pointer absolute end-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+                    className="cursor-pointer absolute end-1 top-1/2 -translate-y-1/2 rounded-lg p-2.5 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
                   >
                     {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -430,11 +430,11 @@ const Register = () => {
             </form>
 
             <div className="mt-6 pt-5 border-t border-border/70 text-center">
-              <p className="text-sm text-muted-foreground">
-                {t('auth.hasAccount')}{' '}
+              <p className="text-sm text-muted-foreground flex items-center justify-center gap-1 flex-wrap">
+                <span>{t('auth.hasAccount')}</span>
                 <Link
                   to="/login"
-                  className="font-semibold text-primary hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex min-h-9 items-center rounded-lg px-2 font-semibold text-primary hover:bg-primary-soft/60 hover:underline underline-offset-4 transition-colors"
                 >
                   {t('auth.signInHere')}
                 </Link>

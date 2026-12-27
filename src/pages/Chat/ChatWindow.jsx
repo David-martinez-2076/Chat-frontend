@@ -337,7 +337,7 @@ export const ChatWindow = ({
               variant="ghost"
               size="icon"
               onClick={onBackToList}
-              className="lg:hidden h-9 w-9 rounded-xl shrink-0 bg-card/70 border border-border/60 text-muted-foreground hover:text-foreground hover:bg-card shadow-xs"
+              className="md:hidden h-9 w-9 rounded-xl shrink-0 bg-card/70 border border-border/60 text-muted-foreground hover:text-foreground hover:bg-card shadow-xs"
               aria-label="Back to conversations"
             >
               <ArrowLeft className={`h-5 w-5 ${isRTL ? 'rotate-180' : ''}`} />
@@ -1406,7 +1406,7 @@ export const ChatWindow = ({
                 </div>
               ) : previewUrl ? (
                 <div className="px-2 py-1">
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-2.5">
                     <Button
                       type="button"
                       variant="outline"
@@ -1438,7 +1438,7 @@ export const ChatWindow = ({
                         e.preventDefault();
                         audio.currentTime = next;
                       }}
-                      className="flex-1 cursor-pointer min-w-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                      className="flex-1 cursor-pointer min-w-[96px] rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                       onClick={seekPreview}
                       dir="ltr"
                     >
@@ -1453,30 +1453,32 @@ export const ChatWindow = ({
                         <span>{formatElapsed(previewDuration * 1000)}</span>
                       </div>
                     </div>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={discardPreview}
-                      disabled={isSendingPreview}
-                      className="h-9 rounded-xl text-xs font-medium text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-                    >
-                      {t('voice.discard')}
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={sendPreview}
-                      disabled={isSendingPreview}
-                      className="h-9 rounded-xl text-xs font-semibold px-4 bg-brand-gradient text-primary-foreground border-0 shadow-brand hover:brightness-105 active:scale-95 transition-all disabled:opacity-70"
-                    >
-                      {isSendingPreview ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      ) : (
-                        <Send className="h-3.5 w-3.5" />
-                      )}
-                      {isSendingPreview ? t('voice.sending') : t('chat.send')}
-                    </Button>
+                    <div className="ms-auto flex items-center gap-2">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={discardPreview}
+                        disabled={isSendingPreview}
+                        className="h-9 rounded-xl px-2.5 sm:px-3 text-xs font-medium text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                      >
+                        {t('voice.discard')}
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        onClick={sendPreview}
+                        disabled={isSendingPreview}
+                        className="h-9 rounded-xl text-xs font-semibold px-3.5 sm:px-4 bg-brand-gradient text-primary-foreground border-0 shadow-brand hover:brightness-105 active:scale-95 transition-all disabled:opacity-70"
+                      >
+                        {isSendingPreview ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <Send className="h-3.5 w-3.5" />
+                        )}
+                        {isSendingPreview ? t('voice.sending') : t('chat.send')}
+                      </Button>
+                    </div>
                     <audio ref={previewAudioRef} src={previewUrl} preload="metadata" />
                   </div>
                   {previewError && (
@@ -1558,7 +1560,7 @@ export const ChatWindow = ({
                     }}
                     placeholder={t('chat.typeMessage')}
                     rows={1}
-                    className={`flex-1 min-h-[40px] max-h-36 bg-transparent px-2 py-2.5 text-sm sm:text-[15px] leading-snug text-foreground placeholder:text-muted-foreground/75 outline-none resize-none emoji-support ${
+                    className={`flex-1 min-h-[40px] max-h-36 bg-transparent px-2 py-2.5 text-sm sm:text-[15px] leading-snug text-foreground placeholder:text-muted-foreground/75 max-[379px]:placeholder:text-[13px] outline-none resize-none emoji-support ${
                       isRTL ? 'text-right' : 'text-left'
                     }`}
                   />

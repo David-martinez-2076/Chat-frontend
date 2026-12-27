@@ -751,7 +751,7 @@ const Chat = () => {
     : `chat-${conversation?._id || 'empty'}`;
 
   return (
-    <div className="h-dvh flex bg-background text-foreground overflow-hidden">
+    <div className="h-dvh flex bg-background text-foreground overflow-hidden pt-[env(safe-area-inset-top,0px)]">
       <TierUpCelebration
         isOpen={tierCelebration.isOpen}
         onClose={() => setTierCelebration((prev) => ({ ...prev, isOpen: false }))}
@@ -796,8 +796,8 @@ const Chat = () => {
       {/* Secondary list pane (Conversations / Users / Friends) */}
       <section
         className={`${
-          mobileShowDetail ? 'hidden lg:flex' : 'flex'
-        } w-full lg:w-[356px] xl:w-[388px] shrink-0 border-e border-border/70 pane-surface flex-col h-full min-h-0 relative`}
+          mobileShowDetail ? 'hidden md:flex' : 'flex'
+        } w-full md:w-[300px] lg:w-[356px] xl:w-[388px] shrink-0 border-e border-border/70 pane-surface flex-col h-full min-h-0 relative`}
       >
         <Suspense
           fallback={
@@ -876,7 +876,7 @@ const Chat = () => {
       {/* Main Content Area */}
       <main
         className={`${
-          mobileShowDetail ? 'flex' : 'hidden lg:flex'
+          mobileShowDetail ? 'flex' : 'hidden md:flex'
         } flex-1 flex-col min-w-0 min-h-0 bg-background relative`}
         aria-hidden={settingsOpen || detailsOpen ? true : undefined}
       >
