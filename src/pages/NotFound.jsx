@@ -5,6 +5,7 @@ import { useTheme } from '../components/ui/theme-provider';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
 import { Home, ArrowRight } from 'lucide-react';
+import { PulseMarkTile } from '@/components/brand/PulseMark';
 
 export default function NotFound() {
   const { t } = useTranslation();
@@ -20,6 +21,7 @@ export default function NotFound() {
         className="w-full max-w-xl text-center flex flex-col items-center gap-6"
       >
         <div className="w-full max-w-[420px] rounded-3xl border border-border/70 bg-card/85 p-5 shadow-card">
+          <PulseMarkTile className="mx-auto h-14 w-14" />
           <img
             src={src}
             alt="404 - Not Found"
