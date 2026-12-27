@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useState } from 'react';
 import { animate } from 'motion/react';
-import { Blob, Circle, Glass, RadialGradient, Shader, SolidColor, Swirl } from 'shaders/react';
+import { Blob, Circle, Glass, Shader, Swirl } from 'shaders/react';
 import { useIsLowEndDevice, useReducedMotion } from '@/hooks/useDeviceFeatures';
 
 // "Pulse" chat-bubble mark — exported from the Shaders editor (WebGPU).
@@ -10,7 +10,6 @@ import { useIsLowEndDevice, useReducedMotion } from '@/hooks/useDeviceFeatures';
 // Without WebGPU (or on low-end devices) it falls back to the exported PNG.
 
 const SHAPE = { type: 'svg', svgUrl: '/shaders/S7B3NAq8hNkK.svg' };
-const STAGE_COLOR = '#04060f';
 const STATIC_SRC = '/brand/pulse-mark.png';
 const STATIC_TILE_SRC = '/brand/pulse-mark-tile-128.png';
 
@@ -19,7 +18,6 @@ const REST = {
   glassOpacity: 1,
   glassScale: 1,
   glassRotation: 0,
-  poolOpacity: 1,
   emberOpacity: 0.2,
   glacierOpacity: 0.2,
 };
@@ -29,7 +27,6 @@ const ENTRANCE_START = {
   glassOpacity: 0,
   glassScale: 0.82,
   glassRotation: -7,
-  poolOpacity: 0,
   emberOpacity: 0,
   glacierOpacity: 0,
 };
@@ -39,7 +36,6 @@ const ENTRANCE_TRACKS = [
   { key: 'glassOpacity', from: 0, to: 1, duration: 0.42, ease: [0.25, 1, 0.5, 1] },
   { key: 'glassScale', from: 0.82, to: 1, duration: 1.0, ease: [0.16, 1, 0.3, 1] },
   { key: 'glassRotation', from: -7, to: 0, duration: 0.95, ease: [0.25, 1, 0.5, 1] },
-  { key: 'poolOpacity', from: 0, to: 1, duration: 0.7, ease: [0.25, 1, 0.5, 1] },
   { key: 'emberOpacity', from: 0, to: 0.2, duration: 0.9, ease: [0.25, 1, 0.5, 1] },
   { key: 'glacierOpacity', from: 0, to: 0.2, duration: 0.9, ease: [0.25, 1, 0.5, 1] },
 ];
@@ -89,7 +85,7 @@ export const PulseMark = ({ className = '', style, alt, interactive = true, entr
   return (
     <div
       className={`relative isolate overflow-hidden ${className}`}
-      style={{ backgroundColor: STAGE_COLOR, ...style }}
+      style={style}
       role={alt ? 'img' : undefined}
       aria-label={alt || undefined}
       aria-hidden={alt ? undefined : true}
@@ -103,19 +99,6 @@ export const PulseMark = ({ className = '', style, alt, interactive = true, entr
           onReady={handleReady}
           onUnavailable={handleUnavailable}
         >
-          <SolidColor color={STAGE_COLOR} />
-          <RadialGradient
-            id="idmy57d5e08xk0em5mr"
-            center={{ x: 0.5, y: 0.49 }}
-            colorSpace="oklab"
-            radius={0.78}
-            opacity={look.poolOpacity}
-            stops={[
-              { color: '#1a3177', position: 0 },
-              { color: '#0c1738', position: 0.46 },
-              { color: '#04060f', position: 1 },
-            ]}
-          />
           <Circle
             id="idmy57d95lp61xirbtk"
             center={{ x: 0.02, y: 0 }}
