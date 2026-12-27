@@ -522,12 +522,9 @@ export const ChatWindow = ({
                 <div className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute -inset-4 rounded-[36px] bg-primary/22 blur-2xl animate-halo"
+                    className="absolute -inset-5 rounded-[40px] bg-primary/22 blur-2xl animate-halo"
                   />
-                  <PulseMark className="h-[74px] w-[74px]" entrance={false} alt="" />
-                  <span className="absolute -bottom-1.5 -end-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-card border border-border/70 shadow-xs">
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                  </span>
+                  <PulseMark className="h-24 w-24" entrance={false} alt="" />
                 </div>
 
                 <div className="space-y-2.5">
