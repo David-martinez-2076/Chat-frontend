@@ -4,7 +4,8 @@ import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/comp
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import AvatarDecoration from '@/components/chat/AvatarDecoration';
 import { toAbsoluteUrl } from '@/services/api';
-import { MessageCircle, MessageSquare, Users, UserPlus, Crown, Settings } from 'lucide-react';
+import { MessageSquare, Users, UserPlus, Crown, Settings } from 'lucide-react';
+import { PulseMarkTile } from '@/components/brand/PulseMark';
 
 export const ChatSidebar = ({
   activeTab,
@@ -117,7 +118,7 @@ export const ChatSidebar = ({
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-2 -z-10 rounded-[22px] bg-primary/25 blur-xl opacity-70 transition-opacity duration-300 group-hover:opacity-100"
               />
-              <MessageCircle className="h-[22px] w-[22px] stroke-[2.25]" />
+              <PulseMarkTile className="h-8 w-8" />
             </button>
 
             <div className="h-px w-8 bg-gradient-to-r from-transparent via-border to-transparent" />

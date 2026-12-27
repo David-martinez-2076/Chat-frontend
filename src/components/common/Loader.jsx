@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { MessageCircle } from 'lucide-react';
+import { PulseMarkTile } from '@/components/brand/PulseMark';
 
 const Loader = ({
   title = 'Loading Pulse...',
@@ -21,16 +21,13 @@ const Loader = ({
             animate={{ scale: [1, 1.35, 1], opacity: [0.6, 0, 0.6] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
           />
-          <motion.div
+          <motion.span
             animate={{ y: [0, -3, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="relative flex h-14 w-14 items-center justify-center rounded-2xl text-primary-foreground shadow-card"
-            style={{
-              background: 'linear-gradient(135deg, var(--bubble-own) 0%, var(--bubble-own-end) 100%)',
-            }}
+            className="relative block h-14 w-14"
           >
-            <MessageCircle className="h-7 w-7 stroke-[2.2]" />
-          </motion.div>
+            <PulseMarkTile className="h-14 w-14" />
+          </motion.span>
         </div>
 
         <div className="flex flex-col items-center gap-1.5 text-center">

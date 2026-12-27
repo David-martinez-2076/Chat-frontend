@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { PulseMark, PulseMarkTile } from '@/components/brand/PulseMark';
 import LanguageSelector from '@/components/ui/LanguageSelector';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,7 +13,6 @@ import {
   EyeOff,
   Mail,
   Lock,
-  MessageCircle,
   ArrowRight,
   CheckCheck,
   ShieldCheck,
@@ -67,14 +67,7 @@ const Login = () => {
       {/* Top utility bar */}
       <header className="w-full max-w-6xl mx-auto flex items-center justify-between px-5 sm:px-8 pt-5 pb-2">
         <div className="flex items-center gap-2.5">
-          <div
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-primary-foreground shadow-sm"
-            style={{
-              background: 'linear-gradient(135deg, var(--bubble-own) 0%, var(--bubble-own-end) 100%)',
-            }}
-          >
-            <MessageCircle className="h-5 w-5 stroke-[2.2]" />
-          </div>
+          <PulseMarkTile className="h-9 w-9" />
           <span className="text-lg font-bold tracking-tight text-foreground">
             {t('app.name')}
           </span>
@@ -95,6 +88,7 @@ const Login = () => {
           className="hidden lg:flex lg:col-span-6 flex-col gap-8"
         >
           <div className="space-y-4">
+            <PulseMark className="h-28 w-28" />
             <span className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/80 px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-xs">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               Real-time messaging, reimagined
@@ -174,6 +168,7 @@ const Login = () => {
         >
           <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-card">
             <div className="space-y-2 mb-7">
+              <PulseMarkTile className="h-14 w-14 lg:hidden" />
               <h2 className="text-2xl font-bold tracking-tight text-foreground">
                 {t('auth.signIn')}
               </h2>

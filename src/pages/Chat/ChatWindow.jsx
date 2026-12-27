@@ -27,6 +27,7 @@ import {
 import MessageAttachment from '@/components/chat/MessageAttachment';
 import FileUpload from '@/components/chat/FileUpload';
 import AvatarDecoration from '@/components/chat/AvatarDecoration';
+import PulseMark from '@/components/brand/PulseMark';
 import {
   X,
   Trash2,
@@ -40,7 +41,6 @@ import {
   Loader2,
   ArrowLeft,
   Info,
-  MessageCircle,
   Hand,
   ChevronDown,
   ChevronRight,
@@ -524,12 +524,10 @@ export const ChatWindow = ({
                     aria-hidden="true"
                     className="absolute -inset-4 rounded-[36px] bg-primary/22 blur-2xl animate-halo"
                   />
-                  <div className="relative flex h-[74px] w-[74px] items-center justify-center rounded-[26px] bg-brand-gradient text-primary-foreground shadow-brand ring-1 ring-white/20">
-                    <MessageCircle className="h-8 w-8 stroke-[2]" />
-                    <span className="absolute -bottom-1.5 -end-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-card border border-border/70 shadow-xs">
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                    </span>
-                  </div>
+                  <PulseMark className="h-[74px] w-[74px]" entrance={false} alt="" />
+                  <span className="absolute -bottom-1.5 -end-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-card border border-border/70 shadow-xs">
+                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                  </span>
                 </div>
 
                 <div className="space-y-2.5">

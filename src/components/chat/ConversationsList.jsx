@@ -23,8 +23,8 @@ import {
   Video,
   Paperclip,
   BellOff,
-  MessageCircle,
 } from 'lucide-react';
+import { PulseMarkTile } from '@/components/brand/PulseMark';
 
 const ConversationAvatar = ({ conversation, isGroup, noteText, getProfilePicUrl }) => {
   const hasDecoration = !isGroup && conversation.otherUser?.avatarDecoration;
@@ -295,13 +295,7 @@ const ConversationsList = memo(
           <div className="flex flex-col items-center justify-center py-14 px-6 text-center">
             <div className="relative mb-4">
               <span className="absolute -inset-2 rounded-[26px] bg-primary/15 blur-lg" aria-hidden="true" />
-              <div className="relative w-14 h-14 rounded-2xl bg-primary-soft text-primary-soft-foreground border border-primary/15 flex items-center justify-center shadow-xs">
-                {showArchived ? (
-                  <Archive className="h-6 w-6" />
-                ) : (
-                  <MessageCircle className="h-6 w-6" />
-                )}
-              </div>
+              <PulseMarkTile className="relative h-14 w-14" />
             </div>
             <h3 className="font-bold text-foreground text-sm mb-1.5">
               {searchTerm

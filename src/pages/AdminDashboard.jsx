@@ -5,6 +5,7 @@ import Loader from '@/components/common/Loader';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { PulseMarkTile } from '@/components/brand/PulseMark';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -144,12 +145,7 @@ const AdminDashboard = () => {
       <header className="sticky top-0 z-30 border-b border-border/75 bg-card/88 backdrop-blur-md pt-[env(safe-area-inset-top,0px)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div
-              className="flex h-10 w-10 items-center justify-center rounded-2xl text-primary-foreground shadow-sm"
-              style={{ background: 'linear-gradient(135deg, var(--bubble-own) 0%, var(--bubble-own-end) 100%)' }}
-            >
-              <Crown className="h-5 w-5" />
-            </div>
+            <PulseMarkTile className="h-10 w-10" />
             <div>
               <h1 className="text-lg font-bold tracking-tight text-foreground">{t('admin.title')}</h1>
               <p className="text-xs text-muted-foreground">{t('admin.subtitle')}</p>
