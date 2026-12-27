@@ -97,6 +97,8 @@ const Chat = () => {
   const [unreadCounts, setUnreadCounts] = useState({});
   const [pendingRequestsCount, setPendingRequestsCount] = useState(0);
   const [mutedIds, setMutedIds] = useState(readMutedIds);
+  const activeTabRef = useRef(activeTab);
+  useEffect(() => { activeTabRef.current = activeTab; }, [activeTab]);
   const [, setIsMobileSidebarOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [messageToDelete, setMessageToDelete] = useState(null);
@@ -425,27 +427,41 @@ const Chat = () => {
     return () => clearTimeout(id);
   }, [conversation?._id]);
 
-  // Mark unseen messages seen when at bottom
+  // Mark unseen messages seen when at bottom (only while actually viewing chat)
   useEffect(() => {
     if (!socket || !conversation?._id || !user || !isAtBottom) return;
-    const currentUserId = user.id || user._id;
-    const unseen = messages
-      .filter((m) => {
-        if (!m || !m.sender || m.type === 'system') return false;
-        const senderId = typeof m.sender === 'string' ? m.sender : m.sender._id || m.sender.id;
-        if (!senderId || senderId === currentUserId) return false;
-        const delivery = Array.isArray(m.delivery) ? m.delivery : [];
-        const entry = delivery.find((d) => d.user?.toString() === currentUserId.toString());
-        if (entry?.seenAt) return false;
-        return !lastSeenMessageIds.includes(m._id);
-      })
-      .map((m) => m._id);
+    if (activeTab !== 'conversations') return;
 
-    if (unseen.length > 0) {
-      socket.emit('message_seen', { conversationId: conversation._id, messageIds: unseen });
-      setLastSeenMessageIds((prev) => [...new Set([...prev, ...unseen])]);
-    }
-  }, [messages, isAtBottom, socket, conversation, user, lastSeenMessageIds]);
+    const markSeen = () => {
+      if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
+      const currentUserId = user.id || user._id;
+      const unseen = messages
+        .filter((m) => {
+          if (!m || !m.sender || m.type === 'system') return false;
+          const senderId = typeof m.sender === 'string' ? m.sender : m.sender._id || m.sender.id;
+          if (!senderId || senderId === currentUserId) return false;
+          const delivery = Array.isArray(m.delivery) ? m.delivery : [];
+          const entry = delivery.find((d) => d.user?.toString() === currentUserId.toString());
+          if (entry?.seenAt) return false;
+          return !lastSeenMessageIds.includes(m._id);
+        })
+        .map((m) => m._id);
+
+      if (unseen.length > 0) {
+        socket.emit('message_seen', { conversationId: conversation._id, messageIds: unseen });
+        setLastSeenMessageIds((prev) => [...new Set([...prev, ...unseen])]);
+      }
+    };
+
+    markSeen();
+    const onVisible = () => { if (document.visibilityState === 'visible') markSeen(); };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onVisible);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onVisible);
+    };
+  }, [messages, isAtBottom, socket, conversation, user, lastSeenMessageIds, activeTab]);
 
   const getMessageStatus = useCallback((message, currentUserId, otherUserId) => {
     if (!message || !currentUserId) return '';
@@ -730,6 +746,7 @@ const Chat = () => {
     conversation,
     isAtBottom,
     user,
+    activeTabRef,
     setMessages,
     setTypingUsers,
     temporaryMessagesRef,

@@ -557,7 +557,8 @@ export const useConversationHandlers = (ctx) => {
               return !entry?.seenAt;
             })
             .map(m => m._id);
-          if (unseenIds.length > 0) {
+          const canMarkSeen = activeTab === 'conversations' && (typeof document === 'undefined' || document.visibilityState === 'visible');
+          if (unseenIds.length > 0 && canMarkSeen) {
             socket.emit('message_seen', { conversationId: conv._id, messageIds: unseenIds });
             setLastSeenMessageIds(unseenIds);
           }

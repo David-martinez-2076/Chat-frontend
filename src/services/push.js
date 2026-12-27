@@ -25,7 +25,12 @@ export function getPermissionState() {
 
 async function getRegistration() {
   if (!isPushSupported()) throw new Error('Push not supported');
-  const reg = await navigator.serviceWorker.ready;
+  // Bound the wait so the UI never hangs forever if SW is stuck.
+  const ready = navigator.serviceWorker.ready;
+  const reg = await Promise.race([
+    ready,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('Service worker not ready')), 10000)),
+  ]);
   return reg;
 }
 
@@ -56,12 +61,18 @@ export async function subscribeToPush() {
     });
   }
 
-  await api.post('/notifications/subscribe', {
-    subscription: sub.toJSON(),
-    platform: 'web'
-  });
+  try {
+    await api.post('/notifications/subscribe', {
+      subscription: sub.toJSON(),
+      platform: 'web'
+    });
+  } catch (err) {
+    // Permission + browser subscription succeeded; server sync can retry later.
+    console.warn('[push] server sync failed', err?.message || err);
+    return { ok: true, permission, subscription: sub, serverSynced: false };
+  }
 
-  return { ok: true, permission, subscription: sub };
+  return { ok: true, permission, subscription: sub, serverSynced: true };
 }
 
 export async function unsubscribeFromPush() {

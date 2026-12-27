@@ -8,6 +8,7 @@ export const useChatSocketListeners = (ctx) => {
     conversation,
     isAtBottom,
     user,
+    activeTabRef,
     setMessages,
     setTypingUsers,
     temporaryMessagesRef,
@@ -264,7 +265,8 @@ export const useChatSocketListeners = (ctx) => {
 
           const isSystem = message.type === 'system';
 
-          // If this is an incoming message to the active conversation, immediately ack as delivered + seen
+          // If this is an incoming message to the active conversation, immediately ack as delivered.
+          // Only mark seen when the user is actually viewing the chat (not on Profile/Users/etc and tab visible).
           // Skip system messages - they don't need delivery/seen tracking
           if (!isOwn && !isSystem && socket && currentConv?._id && message._id) {
             socket.emit('message_delivered', {
@@ -272,11 +274,14 @@ export const useChatSocketListeners = (ctx) => {
               messageId: message._id,
             });
 
-            // Mark as seen in realtime when the conversation is open
-            socket.emit('message_seen', {
-              conversationId: currentConv._id,
-              messageIds: [message._id],
-            });
+            const isViewingChat = (!activeTabRef || activeTabRef.current === 'conversations')
+              && (typeof document === 'undefined' || document.visibilityState === 'visible');
+            if (isViewingChat) {
+              socket.emit('message_seen', {
+                conversationId: currentConv._id,
+                messageIds: [message._id],
+              });
+            }
           }
 
           // Remove animation class after a short delay

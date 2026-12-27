@@ -37,15 +37,24 @@ export default memo(function NotificationPrompt() {
     setLoading(true);
     try {
       const res = await subscribeToPush();
-      setState(getPermissionState());
-      if (res?.ok) {
+      const perm = getPermissionState();
+      setState(perm);
+      if (res?.ok || perm === 'granted') {
         localStorage.setItem(DISMISS_KEY, '1');
         setVisible(false);
-      } else if (res?.permission === 'denied') {
+      } else if (res?.permission === 'denied' || perm === 'denied') {
+        localStorage.setItem(DISMISS_KEY, '1');
         setVisible(false);
       }
     } catch {
-      // keep prompt visible
+      // If permission was granted but something else failed, still dismiss.
+      const perm = getPermissionState();
+      setState(perm);
+      if (perm === 'granted' || perm === 'denied') {
+        localStorage.setItem(DISMISS_KEY, '1');
+        setVisible(false);
+      }
+      // otherwise keep prompt visible so user can retry
     } finally {
       setLoading(false);
     }
